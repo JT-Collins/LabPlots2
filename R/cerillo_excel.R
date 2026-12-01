@@ -19,7 +19,6 @@ cerillo_excel <- function(filename = paste0(Sys.Date(), ".xlsx")) {
   if (!requireNamespace("openxlsx", quietly = TRUE)) {
     stop("The 'openxlsx' package is required to use this function. Please install it using install.packages('openxlsx').")
   }
-  library(openxlsx)
 
   # Create well coordinates
   well_coordinates <- expand.grid(row = LETTERS[1:8], col = 1:12)
@@ -27,14 +26,14 @@ cerillo_excel <- function(filename = paste0(Sys.Date(), ".xlsx")) {
   well_coordinates$well <- paste0(well_coordinates$row, well_coordinates$col)
 
   # Create a workbook
-  wb <- createWorkbook()
+  wb <- openxlsx::createWorkbook()
 
   # Add the "map" sheet and write the well coordinates
-  addWorksheet(wb, "map")
-  writeData(wb, "map", x = c("Well", well_coordinates$well), startCol = 1, startRow = 1)
-  writeData(wb, "map", x = "Biol_rep", startCol = 2, startRow = 1, colNames = FALSE)
+  openxlsx::addWorksheet(wb, "map")
+  openxlsx::writeData(wb, "map", x = c("Well", well_coordinates$well), startCol = 1, startRow = 1)
+  openxlsx::writeData(wb, "map", x = "Biol_rep", startCol = 2, startRow = 1, colNames = FALSE)
 
-  writeData(
+  openxlsx::writeData(
     wb, "map",
     "INSTRUCTIONS: Add as many extra columns as needed (e.g., Sugar, Strain, Replicate, etc.). You must keep 'Well' & 'Biol_rep'",
     startRow = 1, startCol = 3
@@ -42,9 +41,9 @@ cerillo_excel <- function(filename = paste0(Sys.Date(), ".xlsx")) {
 
 
   # Add the "dat" sheet
-  addWorksheet(wb, "dat")
+  openxlsx::addWorksheet(wb, "dat")
 
-  writeData(
+  openxlsx::writeData(
     wb, "dat",
     "INSTRUCTIONS: Paste only the raw OD data and well headers (e.g., A1-H12).",
     startRow = 1,
@@ -53,10 +52,10 @@ cerillo_excel <- function(filename = paste0(Sys.Date(), ".xlsx")) {
 
 
   # Add the "raw" sheet
-  addWorksheet(wb, "raw")
+  openxlsx::addWorksheet(wb, "raw")
 
 
-  writeData(
+  openxlsx::writeData(
     wb, "raw",
     "INSTRUCTIONS: Paste the raw plate reader export exactly as provided.",
     startRow = 1,
@@ -66,7 +65,7 @@ cerillo_excel <- function(filename = paste0(Sys.Date(), ".xlsx")) {
 
   # Save the workbook to a file
   tryCatch(
-    saveWorkbook(wb, filename, overwrite = TRUE),
+    openxlsx::saveWorkbook(wb, filename, overwrite = TRUE),
     error = function(e) {
       stop("An error occurred while saving the workbook. Please check the filename and try again.")
     }

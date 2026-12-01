@@ -60,7 +60,7 @@ GeomHpline <- ggplot2::ggproto("GeomHpline", GeomSegment,
 
                       draw_panel = function(self, data, panel_params, coord, arrow = NULL, arrow.fill = NULL,
                                             lineend = "butt", linejoin = "round", na.rm = FALSE) {
-                        data <- mutate(data, x = x - width/2, xend = x + width, yend = y)
+                        data <- dplyr::mutate(data, x = x - width/2, xend = x + width, yend = y)
                         ggproto_parent(GeomSegment, self)$draw_panel(
                           data, panel_params, coord, arrow = arrow, arrow.fill = arrow.fill,
                           lineend = lineend, linejoin = linejoin, na.rm = na.rm
@@ -105,7 +105,7 @@ GeomVpline <- ggplot2::ggproto("GeomVpline", GeomSegment,
 
                       draw_panel = function(self, data, panel_params, coord, arrow = NULL, arrow.fill = NULL,
                                             lineend = "butt", linejoin = "round", na.rm = FALSE) {
-                        data <- mutate(data, y = y - height/2, yend = y + height, xend = x)
+                        data <- dplyr::mutate(data, y = y - height/2, yend = y + height, xend = x)
                         ggproto_parent(GeomSegment, self)$draw_panel(
                           data, panel_params, coord, arrow = arrow, arrow.fill = arrow.fill,
                           lineend = lineend, linejoin = linejoin, na.rm = na.rm

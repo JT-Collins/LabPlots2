@@ -1,10 +1,10 @@
 Package: LabPlots2
 Type: Package
-Title: Uniform lab ggplots
-Version: 0.2.0
+Title: Uniform Lab Plots
+Version: 0.2.1
 Author: J. Collins
 Maintainer: The package maintainer <yourself@somewhere.net>
-Description: Uniform plotting and helper functions used in the lab
+Description: Uniform plotting and helper functions used in the lab.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
@@ -15,8 +15,20 @@ Imports:
     hrbrthemes,
     janitor,
     readxl,
-    ggprism,
-	grid
+    grid,
+    rlang,
+    stats,
+    cellranger,
+    ggtext,
+    here,
+    openxlsx,
+    ragg,
+    svglite,
+    systemfonts,
+    tidyr,
+    tidyselect,
+    usethis,
+    zoo
 RoxygenNote: 7.3.3
 Suggests: 
     testthat (>= 3.0.0)
