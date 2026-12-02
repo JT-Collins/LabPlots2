@@ -18,6 +18,11 @@
 #' @param inward_ticks Logical. Point major and minor y-axis ticks inward.
 #'   Defaults to `TRUE`.
 #'
+#'@param expand Padding expansion applied to the y-axis scale. Defaults to
+#'   `ggplot2::expansion(mult = c(0.03, 0))` so points at `0` are not clipped
+#'   by the x-axis. Set to `c(0, 0)` to place `0` directly on the x-axis.
+#' @param ... Additional arguments passed to [ggplot2::scale_y_continuous()].
+#'
 #' @return A list of `ggplot2` scale, coordinate, and theme components that can
 #'   be added directly to a `ggplot` object with `+`.
 #'
@@ -44,7 +49,9 @@ scale_y_cfu <- function(min_log = 3,
                         lod = 10^(min_log - 0.35),
                         add_lod_line = TRUE,
                         add_break = TRUE,
-                        inward_ticks = TRUE) {
+                        inward_ticks = TRUE,
+                        expand = ggplot2::expansion(mult = c(0.03, 0)),
+                        ...) {
 
   # If lod is provided (> 0), ensure zero_pos sits cleanly below log10(lod),
   # and place the '//' break between log10(lod) and min_log.
@@ -143,7 +150,7 @@ scale_y_cfu <- function(min_log = 3,
     labels = label_fun,
     limits = c(0, 10^(max_log + 0.15)),
     oob = scales::squish,
-    expand = ggplot2::expansion(mult = c(0.03, 0)),
+    expand = expand,
     guide = cfu_guide
   )
 
